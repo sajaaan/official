@@ -1,0 +1,1092 @@
+@import '../../shared/site.css';
+
+/* ==========================================================================
+   Subpages Styles (fokus-gerak.html, kolaborasi.html, video.html)
+   ========================================================================== */
+
+/* 1. Fokus Gerak — Living Professional Architectural & Documentary Backgrounds */
+.fg-page-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #132740;
+  background-image:
+    radial-gradient(circle at 86% 24%, rgba(240, 115, 16, 0.28), transparent 46%),
+    linear-gradient(108deg, rgba(16, 33, 56, 0.94) 0%, rgba(24, 49, 80, 0.86) 54%, rgba(19, 43, 66, 0.78) 100%),
+    url('../../assets/images/kegiatan/kegiatan-8.jpg');
+  background-size: cover;
+  background-position: center 48%;
+  border-bottom: 3px solid #E06808;
+  padding: clamp(44px, 5.2vw, 66px) 0;
+  color: #FFFFFF;
+}
+
+.fg-page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.fg-page-hero > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.fg-page-hero-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 18px 48px;
+  align-items: end;
+}
+
+.fg-page-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  line-height: 1.05;
+  color: #FFFFFF;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+  margin: 0 0 8px;
+}
+
+.fg-page-sub {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #FFA24C;
+  margin: 0;
+}
+
+.fg-page-lead {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: rgba(244, 248, 253, 0.95);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.fg-page-lead strong {
+  color: #FFFFFF;
+}
+
+.fg-band {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(46px, 5.6vw, 72px) 0;
+}
+
+.fg-band > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Living Cartographic Canvas — One Continuous Light Flow (3 Agenda + 2 Pendekatan) */
+.fg-band--light {
+  background-color: #EEF5FC;
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(37, 99, 235, 0.09), transparent 40%),
+    radial-gradient(circle at 92% 92%, rgba(224, 104, 8, 0.08), transparent 42%),
+    radial-gradient(rgba(30, 58, 95, 0.09) 1px, transparent 1px),
+    linear-gradient(180deg, #F4F9FE 0%, #EAF2FA 55%, #F3F6FA 100%);
+  background-size: 100% 100%, 100% 100%, 26px 26px, 100% 100%;
+}
+
+.fg-band-head--approach {
+  margin-top: clamp(44px, 5vw, 64px);
+}
+
+/* Living Documentary Forest Canopy Canvas for 2 Pendekatan Gerakan */
+.fg-band--canopy {
+  background-color: #0E261C;
+  background-image:
+    radial-gradient(circle at 86% 22%, rgba(240, 115, 16, 0.24), transparent 46%),
+    linear-gradient(125deg, rgba(11, 32, 23, 0.92) 0%, rgba(18, 50, 36, 0.84) 55%, rgba(16, 36, 54, 0.90) 100%),
+    url('../../assets/images/kegiatan/kegiatan-1.webp');
+  background-size: cover;
+  background-position: center 45%;
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.fg-band--canopy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+.fg-band--proof {
+  background-color: #FFFFFF;
+  border-top: 1px solid #DDE5E0;
+}
+
+.fg-band-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  margin-bottom: 28px;
+}
+
+.fg-band-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  color: #132842;
+  margin: 0;
+}
+
+.fg-band-head p {
+  font-size: 0.9375rem;
+  color: #2E4A6B;
+  max-width: 58ch;
+  margin: 0;
+}
+
+.fg-band-head--dark h2 {
+  color: #FFFFFF;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
+}
+
+.fg-band-head--dark p {
+  color: #B4D4C3;
+}
+
+/* 3 Agenda Strategis Photo Cards */
+.fg-agenda-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.fg-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7F2;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(21, 41, 66, 0.07);
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.fg-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(21, 41, 66, 0.14);
+}
+
+.fg-card-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #152942;
+}
+
+.fg-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 320ms var(--ease-out);
+}
+
+.fg-card:hover .fg-card-media img {
+  transform: scale(1.04);
+}
+
+.fg-card-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.fg-card-accent {
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.fg-accent--gedsi { color: #C45A02; }
+.fg-accent--eco   { color: #157A4A; }
+.fg-accent--peace { color: #1D4ED8; }
+
+.fg-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #132842;
+  margin: 0 0 2px;
+}
+
+.fg-card-en {
+  font-size: 0.78rem;
+  color: #4D6A8A;
+  margin: 0 0 12px;
+}
+
+.fg-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: #2B4563;
+  margin: 0 0 16px;
+}
+
+.fg-card-methods {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #E3EDF8;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fg-method-line {
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: #364F6B;
+}
+
+.fg-method-line strong {
+  color: #132842;
+}
+
+.fg-card-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: #1E3A5F;
+  text-decoration: none;
+  border-bottom: 1.5px solid #D96200;
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+
+.fg-card:hover .fg-card-link {
+  color: #C45A02;
+}
+
+/* 2 Pendekatan Gerakan SAJAN (Clean Icon-Led Method Cards — Distinct from Photo Agenda Cards) */
+.fg-approaches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.fg-approach-box {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7F2;
+  border-radius: 14px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(21, 41, 66, 0.07);
+}
+
+.fg-approach-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.fg-approach-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: rgba(14, 116, 144, 0.11);
+  color: #0E7490;
+}
+
+.fg-approach-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.fg-approach--advocacy .fg-approach-icon {
+  background-color: rgba(224, 104, 8, 0.11);
+  color: #C45A02;
+}
+
+.fg-approach-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0E7490;
+}
+
+.fg-approach--advocacy .fg-approach-num {
+  color: #C45A02;
+}
+
+.fg-approach-box h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #132842;
+  margin: 0 0 3px;
+}
+
+.fg-approach-sub {
+  font-size: 0.8rem;
+  color: #4D6A8A;
+  margin: 0 0 12px;
+}
+
+.fg-approach-copy {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #2B4563;
+  margin: 0 0 4px;
+}
+
+.fg-approach-points {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.fg-approach-points li {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #3D2816;
+}
+
+.fg-approach-points li + li {
+  margin-top: 6px;
+}
+
+/* Proof in Action Strip */
+.fg-proof-strip {
+  background-color: #F6F8F6;
+  border: 1px solid #DCE4DF;
+  border-radius: 16px;
+  padding: clamp(26px, 3.6vw, 40px);
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 24px 40px;
+  align-items: center;
+}
+
+.fg-proof-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  color: #0D231A;
+  margin: 0 0 10px;
+}
+
+.fg-proof-text p {
+  font-size: 0.9375rem;
+  color: #364F43;
+  margin: 0 0 20px;
+}
+
+.fg-proof-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid #D5E0DA;
+}
+
+.fg-proof-metrics strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #0D231A;
+  line-height: 1.15;
+}
+
+.fg-proof-metrics span {
+  font-size: 0.78rem;
+  color: #4D665A;
+}
+
+.fg-proof-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.fg-card--clickable {
+  text-decoration: none;
+  color: inherit;
+}
+
+.fg-approach-box--clickable {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.fg-approach-box--clickable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(21, 41, 66, 0.14);
+}
+
+.fg-approach-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 14px;
+  padding-bottom: 2px;
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: #1E3A5F;
+  border-bottom: 1.5px solid #0E7490;
+}
+
+.fg-approach--advocacy .fg-approach-link {
+  border-bottom-color: #D96200;
+}
+
+.fg-approach-box:hover .fg-approach-link {
+  color: #C45A02;
+}
+
+/* Dedicated Agenda & Approach Detail Pages (agenda-*.html, pendekatan-*.html) */
+.detail-hero {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #DDE5E0;
+  padding: clamp(24px, 3.2vw, 36px) 0;
+}
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: #3A5247;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.detail-back:hover {
+  color: #C45A02;
+}
+
+.detail-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(auto, max-content) 1fr;
+  gap: 16px 36px;
+  align-items: center;
+}
+
+.detail-hero-grid > div {
+  max-width: 440px;
+}
+
+.detail-tag {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.detail-tag--gedsi    { color: #C45A02; }
+.detail-tag--eco      { color: #16794B; }
+.detail-tag--peace    { color: #1D4ED8; }
+.detail-tag--research { color: #0E7490; }
+.detail-tag--advocacy { color: #B45309; }
+
+.detail-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  line-height: 1.06;
+  color: #0D231A;
+  margin: 0 0 6px;
+}
+
+.detail-en {
+  font-size: 0.875rem;
+  color: #526B5F;
+  margin: 0;
+}
+
+.detail-intro {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: #2B4237;
+  max-width: 72ch;
+  margin: 0;
+  padding-left: 32px;
+  border-left: 1px solid #E2EAE6;
+}
+
+/* Program / Activity List (a, b, c, d) */
+.program-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.program-item {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE4DF;
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 18px 22px;
+  align-items: start;
+  box-shadow: 0 6px 20px rgba(13, 35, 26, 0.04);
+}
+
+.program-item--featured {
+  grid-template-columns: 44px 1fr;
+  border-left: 5px solid #16794B;
+  padding: 26px 28px;
+}
+
+.program-letter {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #EFF4F1;
+  color: #0D231A;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  text-transform: lowercase;
+}
+
+.program-letter--active {
+  background-color: #16794B;
+  color: #FFFFFF;
+}
+
+.program-featured-grid {
+  display: grid;
+  grid-template-columns: 4.5fr 7.5fr;
+  gap: 20px 28px;
+  align-items: center;
+}
+
+.program-thumb {
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: #0E261C;
+}
+
+.program-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.program-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #B85000;
+  margin-bottom: 6px;
+}
+
+.program-status--done {
+  color: #16794B;
+}
+
+.program-main h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #0D231A;
+  margin: 0 0 8px;
+}
+
+.program-main p {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #364F43;
+  max-width: 68ch;
+  margin: 0;
+}
+
+.program-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.program-side {
+  align-self: center;
+  white-space: nowrap;
+}
+
+.detail-cta-strip {
+  margin-top: 32px;
+  background-color: #0E261C;
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: clamp(24px, 3.2vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+}
+
+.detail-cta-strip h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #FFFFFF;
+  margin: 0 0 6px;
+}
+
+.detail-cta-strip p {
+  font-size: 0.9rem;
+  color: #B5D4C3;
+  max-width: 58ch;
+  margin: 0;
+}
+
+.matrix-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+/* 2. Video & Visual Field Essay Screening Stage */
+.screening-stage {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 1px;
+  background-color: var(--hairline-dark);
+  border: 1px solid var(--hairline-dark);
+  margin-top: 28px;
+}
+
+.screening-frame {
+  background-color: #08150F;
+  display: flex;
+  flex-direction: column;
+}
+
+.screening-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+
+.screening-info {
+  background-color: #10271D;
+  padding: clamp(24px, 3.2vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.screening-info h3 {
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.screening-info p {
+  color: var(--text-on-dark);
+}
+
+.essay-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1px;
+  background-color: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+
+.essay-item {
+  grid-column: span 4;
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  transition: background-color 180ms var(--ease-out);
+}
+
+.essay-item[hidden] {
+  display: none !important;
+}
+
+.essay-item-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-canopy);
+  border: 0;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.essay-item-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms var(--ease-out);
+}
+
+.essay-item:hover .essay-item-media img {
+  transform: scale(1.03);
+}
+
+.essay-item-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+/* 3. Kolaborasi — Interactive Partnership Track Desk */
+.pathway-desk {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 1px;
+  background-color: var(--hairline);
+  border: 1px solid var(--hairline);
+  margin-top: 28px;
+}
+
+.pathway-main {
+  background-color: var(--bg-elevated);
+  padding: clamp(28px, 3.6vw, 44px);
+}
+
+.pathway-sidebar {
+  background-color: var(--bg-surface);
+  padding: clamp(28px, 3.6vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.partner-directory-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.partner-directory-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.partner-directory-list li strong {
+  display: block;
+  font-size: var(--text-body);
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   3. Kolaborasi Page — Simple, Elegant & Donor-Credible Architecture
+   ========================================================================== */
+.kl-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #132740;
+  background-image:
+    radial-gradient(circle at 86% 24%, rgba(240, 115, 16, 0.26), transparent 46%),
+    linear-gradient(112deg, rgba(15, 31, 52, 0.94) 0%, rgba(22, 46, 74, 0.88) 54%, rgba(16, 40, 32, 0.82) 100%),
+    url('../../assets/images/kegiatan/kegiatan-1.webp');
+  background-size: cover;
+  background-position: center 44%;
+  border-bottom: 3px solid #E06808;
+  padding: clamp(44px, 5.2vw, 66px) 0;
+  color: #FFFFFF;
+}
+
+.kl-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.kl-hero > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.kl-hero-grid {
+  display: grid;
+  grid-template-columns: 5.5fr 6.5fr;
+  gap: 18px 48px;
+  align-items: center;
+}
+
+.kl-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  color: #FFFFFF;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+  margin: 0;
+}
+
+.kl-hero-lead {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: rgba(244, 248, 253, 0.95);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.kl-band {
+  padding: clamp(28px, 3.5vw, 42px) 0;
+}
+
+/* Band 4: Partners Directory (Centered Heading + Compact Full-Width Chip Wall) */
+.kl-band--partners {
+  background-color: #FFFFFF;
+}
+
+.kl-partners-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.kl-partners-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  color: #132842;
+  margin: 0;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.kl-partner-unified {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #D9E2EC;
+  border-radius: 10px;
+  padding: 20px 24px 14px;
+}
+
+.kl-unified-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px 10px;
+}
+
+.kl-unified-list li {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1F3854;
+  background-color: #F4F7FA;
+  border: 1px solid #DFEAf3;
+  border-radius: 7px;
+  padding: 7px 13px;
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.kl-unified-list li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #7D99B5;
+  flex-shrink: 0;
+}
+
+.kl-unified-list li:hover {
+  background-color: #EDF3F9;
+  border-color: #C3D5E6;
+}
+
+.kl-partner-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+  margin-top: 16px;
+  border-top: 1px solid #EEF4F9;
+}
+
+.kl-mini-collab {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #3A526B;
+  text-decoration: none;
+  border-bottom: 1px solid #C45A02;
+  padding-bottom: 1px;
+  transition: color 160ms var(--ease-out);
+}
+
+.kl-mini-collab:hover {
+  color: #C45A02;
+}
+
+/* Band 3: Funding Record (Authentic Institutional Ledger — No Dark Highlight Box) */
+.kl-band--funding {
+  background-color: #F6F8FA;
+  border-bottom: 1px solid #DDE5EC;
+}
+
+.kl-funding-layout {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 18px 40px;
+  align-items: start;
+}
+
+.kl-funding-intro h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+  color: #132842;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+
+.kl-funding-intro p {
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: #3A526B;
+  margin: 0;
+}
+
+.kl-funding-ledger-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #D9E2EC;
+}
+
+/* Band 2: Legalitas Lembaga */
+.kl-band--legal {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #DDE5EC;
+}
+
+.kl-legal-layout {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 18px 40px;
+  align-items: start;
+}
+
+.kl-legal-intro h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+  color: #132842;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+
+.kl-legal-intro p {
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: #3A526B;
+  margin: 0;
+}
+
+.kl-legal-table-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #D9E2EC;
+}
+
+.kl-legal-table {
+  border: 0;
+}
+
+.kl-legal-table th,
+.kl-legal-table td {
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  line-height: 1.48;
+}
+
+.kl-legal-table th {
+  width: 28%;
+  background-color: #F4F8FC;
+  color: #132842;
+}
+
+.kl-legal-table td {
+  color: #233E5C;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 980px) {
+  .fg-page-hero-grid,
+  .fg-agenda-cards,
+  .fg-approaches-grid,
+  .fg-proof-strip,
+  .detail-hero-grid,
+  .program-featured-grid,
+  .kl-hero-grid,
+  .kl-partners-layout,
+  .kl-funding-layout,
+  .kl-legal-layout,
+  .screening-stage,
+  .pathway-desk {
+    grid-template-columns: 1fr;
+  }
+  .detail-intro {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .program-item {
+    grid-template-columns: 40px 1fr;
+  }
+  .program-side {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+  .fg-proof-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .essay-item {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .fg-approach-box {
+    grid-template-columns: 1fr;
+  }
+  .fg-approach-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+  .essay-item {
+    grid-column: span 12;
+  }
+}

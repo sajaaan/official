@@ -1,0 +1,858 @@
+@import '../../shared/site.css';
+
+/* ==========================================================================
+   Beranda (index.html) — Full-Viewport 3-Section Scroll-Snap Deck
+   - Minimalist Slim Top Strip Menu (Brand SAJAN moved inside Section 1 Hero)
+   - Mandatory Snap Per Section (100dvh, zero mid-section clipping)
+   - Locked Joyful 3-Layer Color Palette
+   ========================================================================== */
+
+html.snap-home-html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+
+body.snap-home-body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Minimalist Slim Strip Menu (No Brand Logo Here — Brand is in Section 1)
+   -------------------------------------------------------------------------- */
+.topbar--minimal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(16, 26, 23, 0.08);
+}
+
+.topbar-minimal-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  min-height: 46px;
+}
+
+.topbar--minimal .primary-nav {
+  margin: 0;
+  gap: 4px 22px;
+}
+
+.topbar--minimal .primary-nav > a,
+.topbar--minimal .nav-dropdown-trigger {
+  padding: 12px 0 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.topbar--minimal .primary-nav > a.active,
+.topbar--minimal .nav-dropdown-trigger.active {
+  border-bottom-color: var(--accent-primary);
+}
+
+.nav-cta--minimal {
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+/* Right-Side Subtle Snap Indicator Dots */
+.snap-dots {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.snap-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: rgba(16, 26, 23, 0.24);
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.snap-dot:hover,
+.snap-dot.is-active {
+  background-color: var(--accent-primary);
+  transform: scale(1.35);
+}
+
+/* --------------------------------------------------------------------------
+   Strict 100dvh Snap Section Container (Zero Mid-Section Clipping)
+   -------------------------------------------------------------------------- */
+.snap-section {
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 58px 0 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.snap-wrap {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 1: Full-Bleed Documentary Photo Hero (IMG_4031)
+   Cinematic left-anchored editorial lighting + crisp frosted narrative stage
+   -------------------------------------------------------------------------- */
+.layer-about {
+  background-color: #0E241A;
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-photo-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-photo-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+  filter: contrast(1.04) saturate(1.06);
+}
+
+/* Balanced cinematic vignette: soft dark canopy wash centered for crystal-clear centered text while keeping the full crowd vibrant around it */
+.hero-photo-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 78% 82% at 50% 52%,
+      rgba(8, 26, 19, 0.78) 0%,
+      rgba(8, 26, 19, 0.58) 54%,
+      rgba(8, 26, 19, 0.34) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 26, 19, 0.42) 0%,
+      rgba(8, 26, 19, 0.28) 45%,
+      rgba(8, 26, 19, 0.64) 100%
+    );
+}
+
+.hero-editorial-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-brand-center {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-brand-center::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 2px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 133, 31, 0.9), rgba(147, 196, 255, 0.9));
+}
+
+.hero-brand-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.hero-wm-xl {
+  font-family: var(--font-sans);
+  font-size: clamp(3.35rem, 6.2vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 0.94;
+  color: #FF851F;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+}
+
+.hero-wm-xl .b {
+  color: #93C4FF;
+}
+
+.hero-wm-xl .j {
+  background: linear-gradient(180deg, #FF851F 0 46%, #93C4FF 46% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-slogan-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  line-height: 1.18;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.58);
+}
+
+.slogan-dot {
+  color: #FF851F;
+}
+
+.hero-about-main {
+  max-width: 620px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.hero-narrative {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.hero-narrative p {
+  font-size: 0.96rem;
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.96);
+  max-width: 56ch;
+  margin: 0;
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+}
+
+.hero-narrative strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-pill-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 26px;
+  background-color: #E06808;
+  color: #FFFFFF !important;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(224, 104, 8, 0.36);
+  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.btn-pill-orange:hover {
+  background-color: #C45800;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(224, 104, 8, 0.44);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 2: Fokus Gerak SAJAN — Awwwards Dynamic Split-Screen Stage
+   Inspired by Acumen, Ford Foundation & Open Society Foundations:
+   Left: Clean Interactive Selector | Right: Full-Height Documentary Photo Stage
+   -------------------------------------------------------------------------- */
+.layer-fokus {
+  background-color: #FFFFFF;
+  color: #0E2219;
+  border-bottom: 1px solid #E2E8E4;
+}
+
+.fg-split-stage {
+  display: grid;
+  grid-template-columns: 5.4fr 6.6fr;
+  gap: 32px 44px;
+  align-items: stretch;
+  min-height: min(560px, 76dvh);
+}
+
+/* Left Interactive Rail */
+.fg-left-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fg-rail-head {
+  margin-bottom: 20px;
+}
+
+.fg-rail-head h2 {
+  font-family: 'Bricolage Grotesque', var(--font-sans);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: #0D231A;
+  margin: 0 0 8px;
+}
+
+.fg-rail-head p {
+  font-size: 0.91rem;
+  line-height: 1.54;
+  color: #3A5247;
+  max-width: 52ch;
+  margin: 0;
+}
+
+.fg-group--methods {
+  margin-top: 16px;
+}
+
+.fg-group-caption {
+  font-family: 'Bricolage Grotesque', var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4D6A5C;
+  margin-bottom: 6px;
+}
+
+.fg-selector-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #DDE5E0;
+}
+
+.fg-selector-item {
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid #DDE5E0;
+  background: transparent;
+  padding: 10px 12px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px 1fr 18px;
+  gap: 13px;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 160ms var(--ease-out), padding-left 160ms var(--ease-out);
+}
+
+.fg-selector-item:hover {
+  background-color: #F4F7F5;
+  padding-left: 16px;
+}
+
+.fg-selector-item.is-active {
+  background-color: #0E261C;
+  padding-left: 16px;
+  border-bottom-color: #0E261C;
+}
+
+.fg-sel-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.fg-sel-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.fg-icon--gedsi    { background-color: rgba(224, 104, 8, 0.12);  color: #C85700; }
+.fg-icon--eco      { background-color: rgba(22, 163, 74, 0.12);  color: #15803D; }
+.fg-icon--peace    { background-color: rgba(37, 99, 235, 0.12);  color: #1D4ED8; }
+.fg-icon--research { background-color: rgba(8, 145, 178, 0.12);  color: #0E7490; }
+.fg-icon--advocacy { background-color: rgba(217, 119, 6, 0.12);  color: #B45309; }
+
+.fg-selector-item.is-active .fg-icon--gedsi    { background-color: rgba(255, 148, 54, 0.2);  color: #FFAD5C; }
+.fg-selector-item.is-active .fg-icon--eco      { background-color: rgba(74, 222, 128, 0.18); color: #6EE7B7; }
+.fg-selector-item.is-active .fg-icon--peace    { background-color: rgba(96, 165, 250, 0.2);  color: #93C5FD; }
+.fg-selector-item.is-active .fg-icon--research { background-color: rgba(34, 211, 238, 0.2);  color: #67E8F9; }
+.fg-selector-item.is-active .fg-icon--advocacy { background-color: rgba(251, 191, 36, 0.2);  color: #FCD34D; }
+
+.fg-sel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fg-sel-text strong {
+  font-family: 'Bricolage Grotesque', var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0D231A;
+  line-height: 1.22;
+}
+
+.fg-sel-text span {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: #4D665A;
+  line-height: 1.3;
+}
+
+.fg-sel-arrow {
+  font-size: 0.95rem;
+  color: #7A9186;
+  transition: transform 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.fg-selector-item.is-active .fg-sel-text strong {
+  color: #FFFFFF;
+}
+
+.fg-selector-item.is-active .fg-sel-text span {
+  color: #A8CBB9;
+}
+
+.fg-selector-item.is-active .fg-sel-arrow {
+  color: #FF9436;
+  transform: translateX(3px);
+}
+
+/* Right Column: Full-Height Documentary Photo & Impact Preview Stage */
+.fg-preview-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #0E261C;
+  box-shadow: 0 22px 50px rgba(13, 35, 26, 0.16);
+  min-height: 460px;
+}
+
+.fg-preview-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: opacity 220ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.fg-preview-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 28, 20, 0.08) 0%,
+    rgba(10, 28, 20, 0.25) 42%,
+    rgba(10, 28, 20, 0.90) 78%,
+    rgba(10, 28, 20, 0.96) 100%
+  );
+}
+
+.fg-preview-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.fg-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 7px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgba(14, 38, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.fg-stage-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fg-stage-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.fg-stage-badge--gedsi .fg-stage-icon    { background: rgba(255, 148, 54, 0.25); color: #FFAD5C; }
+.fg-stage-badge--eco .fg-stage-icon      { background: rgba(74, 222, 128, 0.22); color: #6EE7B7; }
+.fg-stage-badge--peace .fg-stage-icon    { background: rgba(96, 165, 250, 0.25); color: #93C5FD; }
+.fg-stage-badge--research .fg-stage-icon { background: rgba(34, 211, 238, 0.25); color: #67E8F9; }
+.fg-stage-badge--advocacy .fg-stage-icon { background: rgba(251, 191, 36, 0.25); color: #FCD34D; }
+
+.fg-preview-kicker {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #E2F3EA;
+  line-height: 1.25;
+}
+
+.fg-preview-overlay h3 {
+  font-family: 'Bricolage Grotesque', var(--font-sans);
+  font-size: clamp(1.45rem, 2.25vw, 1.98rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin: 0 0 10px;
+}
+
+.fg-preview-overlay p {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: rgba(244, 249, 246, 0.92);
+  max-width: 56ch;
+  margin: 0 0 20px;
+}
+
+.fg-stage-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  background-color: #E06808;
+  color: #FFFFFF !important;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.fg-stage-cta:hover {
+  background-color: #C45800;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 3: Temukan Kami & Mari Terhubung
+   Full-Bleed Documentary Photo Backdrop (kegiatan-9.jpg) + Warm Dark Canopy Vignette
+   -------------------------------------------------------------------------- */
+.layer-connect {
+  background-color: #10241C;
+  color: #FFFFFF;
+}
+
+.connect-photo-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.connect-photo-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  filter: contrast(1.05) saturate(0.95);
+}
+
+.connect-photo-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 29, 22, 0.56) 0%,
+      rgba(12, 29, 22, 0.42) 40%,
+      rgba(12, 29, 22, 0.86) 86%,
+      rgba(12, 29, 22, 0.94) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 80% at 18% 68%,
+      rgba(12, 29, 22, 0.72) 0%,
+      rgba(12, 29, 22, 0.0) 72%
+    );
+}
+
+.connect-content-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.connect-stage-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 20px 44px;
+  align-items: end;
+}
+
+.connect-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.connect-heading-xl {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+  margin: 0 0 14px;
+}
+
+.connect-map-card {
+  position: relative;
+  width: min(340px, 100%);
+  background-color: #FFFFFF;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  margin-bottom: 16px;
+}
+
+.connect-map-svg {
+  width: 100%;
+  height: auto;
+  max-height: 155px;
+  display: block;
+  border-radius: 6px;
+}
+
+.connect-map-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(255, 255, 255, 0.96);
+  padding: 7px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.connect-map-badge strong {
+  font-size: 0.78rem;
+  color: #101A17;
+  line-height: 1.2;
+}
+
+.connect-map-badge span {
+  font-size: 0.72rem;
+  color: #4B5563;
+  line-height: 1.2;
+}
+
+.map-open-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 9px;
+  background-color: #1A73E8;
+  color: #FFFFFF !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.map-open-pill:hover {
+  background-color: #1557B0;
+}
+
+.connect-address-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.connect-org-title {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.connect-addr-lines {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(244, 249, 246, 0.94);
+  margin: 0 0 8px;
+}
+
+.connect-email-line {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.connect-email-line a {
+  color: #FFFFFF;
+  text-decoration: none;
+  border-bottom: 1.5px solid #FF851F;
+}
+
+.connect-email-line a:hover {
+  color: #FF9F4A;
+}
+
+.connect-right-col {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-bottom: 4px;
+}
+
+.connect-social-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.connect-social-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+.connect-ig-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.connect-ig-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: #101A17;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.connect-ig-row:hover .connect-ig-circle {
+  transform: translateY(-3px) scale(1.04);
+  background-color: #E06808;
+  border-color: #E06808;
+  color: #FFFFFF;
+}
+
+.connect-ig-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.connect-ig-meta strong {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.connect-ig-meta span {
+  font-size: 0.78rem;
+  color: rgba(244, 249, 246, 0.85);
+  border-bottom: 1px solid rgba(255, 133, 31, 0.75);
+  padding-bottom: 1px;
+  line-height: 1.3;
+}
+
+.connect-ig-row:hover .connect-ig-meta span {
+  color: #FF9F4A;
+}
+
+/* Mobile fallback: disable hard height lock so stacked cards never clip */
+@media (max-width: 980px) {
+  html.snap-home-html {
+    scroll-snap-type: none;
+  }
+  .snap-dots {
+    display: none;
+  }
+  .snap-section {
+    height: auto;
+    min-height: 100dvh;
+    padding: 72px 0 40px;
+  }
+  .fg-split-stage,
+  .connect-stage-grid {
+    grid-template-columns: 1fr;
+  }
+  .fg-preview-stage {
+    min-height: 340px;
+  }
+  .connect-right-col {
+    justify-content: flex-start;
+  }
+}
