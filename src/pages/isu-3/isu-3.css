@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .monograph-header {
-  padding: clamp(36px, 5vw, 56px) 0;
+  padding: clamp(20px, 2.6vw, 32px) 0;
   background-color: var(--bg-elevated);
   border-bottom: 1px solid var(--hairline);
 }
@@ -15,9 +15,9 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  padding-bottom: 20px;
-  margin-bottom: 28px;
+  gap: 10px 20px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--hairline);
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -50,17 +50,21 @@
   border-top: 1px solid var(--hairline);
 }
 
-/* Long-Form Monograph Body & Audit Sidebar */
+/* Long-Form Monograph Body (Centered Clean Narrative) */
 .monograph-layout {
-  display: grid;
-  grid-template-columns: 4fr 8fr;
-  gap: 36px 56px;
-  align-items: start;
+  display: block;
 }
 
-.monograph-dossier-aside {
-  position: sticky;
-  top: 96px;
+.monograph-prose {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.monograph-prose p,
+.monograph-prose li {
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .monograph-prose h2 {
@@ -110,6 +114,14 @@
   grid-column: span 6;
 }
 
+.archive-item--full {
+  grid-column: span 12;
+}
+
+.archive-item--portrait {
+  grid-column: span 4;
+}
+
 .archive-btn {
   appearance: none;
   border: 0;
@@ -134,6 +146,18 @@
   aspect-ratio: 16 / 10;
 }
 
+.archive-item--full .archive-btn img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  background-color: #E7F5F6;
+}
+
+.archive-item--portrait .archive-btn img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
 .archive-btn:hover img {
   transform: scale(1.03);
 }
@@ -152,6 +176,48 @@
   margin-bottom: 4px;
 }
 
+/* Open-Access PDF Slide Deck Embed in Gallery */
+.archive-pdf-card {
+  margin-top: 24px;
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-elevated);
+}
+
+.archive-pdf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.archive-pdf-head h3 {
+  margin: 0 0 4px;
+}
+
+.archive-pdf-head p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.archive-pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.archive-pdf-frame {
+  width: 100%;
+  height: clamp(460px, 62vh, 640px);
+  border: 0;
+  display: block;
+  background-color: #1F1B24;
+}
+
 @media (max-width: 980px) {
   .monograph-split,
   .monograph-layout {
@@ -162,15 +228,21 @@
   }
   .archive-item,
   .archive-item--featured,
-  .archive-item--wide {
+  .archive-item--wide,
+  .archive-item--portrait {
     grid-column: span 6;
+  }
+  .archive-item--full {
+    grid-column: span 12;
   }
 }
 
 @media (max-width: 600px) {
   .archive-item,
   .archive-item--featured,
-  .archive-item--wide {
+  .archive-item--wide,
+  .archive-item--portrait,
+  .archive-item--full {
     grid-column: span 12;
   }
 }

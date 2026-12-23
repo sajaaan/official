@@ -24,3 +24,15 @@ Thumbs.db
 # Local workspace tools & archived old design
 .agents/
 _desainLama/
+
+# Internal program documents (contains personal data, never publish)
+SAJAN Program/
+/01 Administrasi & Legal/
+/02 Perencanaan Program/
+/03 Pelaksanaan Kegiatan/
+/04 Desain & Publikasi/
+/05 Film Dokumenter/
+/06 Aceh Wetland Forum/
+/99 Lain-lain/
+/Dokumentasi PIJAY/
+/_Catatan Perapian.csv

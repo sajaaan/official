@@ -1,11 +1,11 @@
 import './home.css';
 import { setFooterYear } from '../../shared/footer-year.js';
 
-import imgGedsi from '../../assets/images/kegiatan/kegiatan-2.webp';
-import imgEco from '../../assets/images/kegiatan/kegiatan-10.jpg';
+import imgGedsi from '../../assets/images/gedsi/gedsi-zoom-1.png';
+import imgEco from '../../assets/images/pidie-jaya/pijay-01.jpg';
 import imgPeace from '../../assets/images/kegiatan/kegiatan-5.jpg';
 import imgResearch from '../../assets/images/kegiatan/kegiatan-8.jpg';
-import imgAdvocacy from '../../assets/images/kegiatan/kegiatan-1.webp';
+import imgAdvocacy from '../../assets/images/advokasi/grow-to-greatness.png';
 
 setFooterYear();
 
@@ -35,7 +35,8 @@ if (sections.length > 0 && dots.length > 0 && 'IntersectionObserver' in window) 
 const fgData = {
   gedsi: {
     img: imgGedsi,
-    alt: 'Diskusi kelompok inklusif GEDSI bersama pemuda dan warga di Bireuen',
+    imgPos: 'center top',
+    alt: 'Sesi daring Mentoring Growth to Girls Batch 2 bersama Inong Muda Indonesia dan Qurratul Aina (SAJAN)',
     kicker: 'Agenda Strategis 01 · Gender Equality, Disability, and Social Inclusion',
     title: 'GEDSI: Mewujudkan Ruang yang Setara dan Inklusif',
     desc: 'Mendorong terwujudnya tatanan sosial yang setara, inklusif, dan bebas dari diskriminasi melalui penguatan partisipasi perempuan, penyandang disabilitas, serta kelompok rentan dalam mengakses hak dan kesempatan.',
@@ -45,7 +46,8 @@ const fgData = {
   },
   eco: {
     img: imgEco,
-    alt: 'Peta jalur informasi darurat dan ketahanan bencana banjir Gampong Pante Lhong',
+    imgPos: 'center 35%',
+    alt: 'Tim relawan SAJAN di lokasi terdampak banjir Kabupaten Pidie Jaya untuk aksi kemanusiaan dan ketangguhan bencana',
     kicker: 'Agenda Strategis 02 · Environmental & Disaster Resilience',
     title: 'Lingkungan & Kebencanaan: Ketangguhan Berbasis Komunitas',
     desc: 'Memperkuat ketahanan ekologis dan kapasitas masyarakat menghadapi risiko bencana melalui pengelolaan lingkungan berkelanjutan, pemetaan risiko banjir DAS Peusangan, serta sistem peringatan dini lokal.',
@@ -55,6 +57,7 @@ const fgData = {
   },
   peace: {
     img: imgPeace,
+    imgPos: 'center center',
     alt: 'Forum Focus Group Discussion lintas generasi merawat kohesi sosial di gampong',
     kicker: 'Agenda Strategis 03 · Peace, Security & Youth Participation',
     title: 'Kedamaian & Keamanan: Pemuda sebagai Penggerak Perdamaian',
@@ -65,6 +68,7 @@ const fgData = {
   },
   research: {
     img: imgResearch,
+    imgPos: 'center center',
     alt: 'Praktik pengumpulan data dan kajian lapangan di Gampong Pante Lhong',
     kicker: 'Pendekatan Gerakan 01 · Research & Publication',
     title: 'Riset & Publikasi: Fondasi Pengetahuan dan Data',
@@ -75,7 +79,8 @@ const fgData = {
   },
   advocacy: {
     img: imgAdvocacy,
-    alt: 'Kolaborasi lintas komunitas, mahasiswa, dan perangkat gampong bersama SAJAN',
+    imgPos: 'center 24%',
+    alt: 'Poster Sharing Session Grow to Greatness bersama Bilal Faranov kolaborasi SAJAN, hunter.edu, dan sincerelyyou.id',
     kicker: 'Pendekatan Gerakan 02 · Advocacy, Campaign & Education',
     title: 'Advokasi, Kampanye & Edukasi: Transformasi Sosial Lintas Sektor',
     desc: 'Mengawal setiap isu yang diperjuangkan SAJAN melalui advokasi kebijakan, kampanye publik di media sosial, serta edukasi yang membangun kesadaran dan partisipasi masyarakat.',
@@ -108,6 +113,7 @@ function activateFocusItem(key) {
   if (stageImg) {
     stageImg.src = item.img;
     stageImg.alt = item.alt;
+    stageImg.style.objectPosition = item.imgPos || 'center center';
   }
   if (stageBadge) {
     stageBadge.className = `fg-stage-badge fg-stage-badge--${key}`;

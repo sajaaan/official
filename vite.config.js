@@ -10,6 +10,16 @@ export default defineConfig({
   server: {
     port: 5173,
     open: true,
+    watch: {
+      ignored: [
+        '**/01 Administrasi & Legal/**',
+        '**/02 Perencanaan Program/**',
+        '**/03 Pelaksanaan Kegiatan/**',
+        '**/04 Desain & Publikasi/**',
+        '**/05 Film Dokumenter/**',
+        '**/Dokumentasi PIJAY/**',
+      ],
+    },
   },
   build: {
     outDir: 'dist',
@@ -27,6 +37,9 @@ export default defineConfig({
         video: resolve(root, 'video.html'),
         kolaborasi: resolve(root, 'kolaborasi.html'),
         'isu-3': resolve(root, 'isu-3.html'),
+        'berita-pidie-jaya': resolve(root, 'berita-pidie-jaya.html'),
+        'berita-grow-to-greatness': resolve(root, 'berita-grow-to-greatness.html'),
+        'berita-gedsi-mentoring': resolve(root, 'berita-gedsi-mentoring.html'),
       },
     },
   },
